@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<l10n>
+    <texts>
+        <text name="fgl_tab" text="Field Guide Lines"/>
+        <text name="fgl_tool" text="Field Guide Lines"/>
+        <text name="fgl_function" text="Click markers onto the ground and join them with straight guide lines"/>
+        <text name="input_FGL_TOGGLE" text="Guide lines: show/hide"/>
+        <text name="fgl_button_place" text="Place marker"/>
+        <text name="fgl_button_close" text="Close the shape"/>
+        <text name="fgl_button_move" text="Move marker (hold and drag)"/>
+        <text name="fgl_button_undo" text="Undo last marker"/>
+        <text name="fgl_button_delete" text="Delete this shape"/>
+        <text name="fgl_button_color" text="Change line colour"/>
+        <text name="fgl_message_start" text="Click to start a guide line"/>
+        <text name="fgl_message_marker" text="Drag to move this marker"/>
+        <text name="fgl_message_move" text="Moving marker (Left Shift: snap)"/>
+        <text name="fgl_message_line" text="%.1f m, %.1f° to the map grid (Left Shift: snap)"/>
+        <text name="fgl_message_corner" text="%.1f m, corner %.1f° (Left Shift: snap)"/>
+        <text name="fgl_message_close" text="click to close"/>
+        <text name="fgl_message_square" text="square with the first marker"/>
+        <text name="input_FGL_BOUNDARY" text="Guide lines: paint boundary on/off"/>
+        <text name="input_FGL_DELETE_ALL" text="Guide lines: delete all"/>
+        <text name="fgl_delete_all_question" text="Delete all guide lines? Shapes on this map: %d"/>
+        <text name="input_FGL_PLACE" text="Guide lines: place marker here"/>
+        <text name="input_FGL_UNDO" text="Guide lines: undo last marker"/>
+        <text name="input_FGL_FINISH" text="Guide lines: finish line"/>
+        <text name="fgl_world_first" text="First marker placed"/>
+        <text name="fgl_world_line" text="Marker %d placed, %.1f m"/>
+        <text name="fgl_world_corner" text="Marker %d placed, %.1f m, corner %.1f°"/>
+        <text name="fgl_world_closed" text="Shape closed"/>
+        <text name="fgl_world_undo" text="Last marker removed"/>
+        <text name="fgl_world_finished" text="Line finished"/>
+    </texts>
+</l10n>

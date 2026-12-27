@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- Only the tile in the construction menu. The brush draws guide lines; nothing is ever placed or bought. -->
+<placeable type="simplePlaceable">
+    <storeData>
+        <name>$l10n_fgl_tool</name>
+        <functions>
+            <function>$l10n_fgl_function</function>
+        </functions>
+        <image>store_fieldGuideLines.dds</image>
+        <price>0</price>
+        <dailyUpkeep>0</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>placeableMisc</category>
+        <canBeSold>false</canBeSold>
+        <showInStore>true</showInStore>
+        <brush>
+            <type>FS25_FieldGuideLines.guideLines</type>
+            <category>landscaping</category>
+            <tab>fieldGuideLines</tab>
+        </brush>
+    </storeData>
+    <base>
+        <filename>$data/shared/assets/constructionCursorSimple.i3d</filename>
+        <canBeRenamed>false</canBeRenamed>
+        <boughtWithFarmland>false</boughtWithFarmland>
+    </base>
+    <placement useRandomYRotation="false" useManualYRotation="false">
+        <testAreas/>
+    </placement>
+    <clearAreas/>
+    <leveling requireLeveling="false">
+        <levelAreas/>
+    </leveling>
+    <indoorAreas/>
+</placeable>

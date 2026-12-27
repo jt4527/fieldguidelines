@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="110">
+    <author>Field Guide Lines</author>
+    <version>0.4.0.0</version>
+    <title>
+        <en>Field Guide Lines</en>
+    </title>
+    <description>
+        <en><![CDATA[Draw straight guide lines on the ground to shape fields with straight edges and exact corners.
+
+Construction menu, Landscaping, Field Guide Lines: click to drop markers, and straight lines join them. Click the first marker again to close the shape. Hold Left Shift for clean angles.
+
+The lines also show in vehicles and on foot, where a key places a marker at your position. They are saved with your savegame.
+
+Left Ctrl + G: show or hide the lines
+Left Ctrl + L: switch the boundary on or off (construction menu)
+Left Ctrl + Left Shift + Backspace: delete all guide lines (construction menu)
+Left Ctrl + J: place a marker where you are
+Left Ctrl + U: undo the last marker
+Left Ctrl + N: finish an open line
+
+While you paint the ground, the lines act as a boundary: the brush slides along them instead of crossing.
+
+The lines themselves never change the ground.]]></en>
+    </description>
+    <iconFilename>icon_fieldGuideLines.dds</iconFilename>
+    <multiplayer supported="true"/>
+    <l10n filenamePrefix="translations/translation"/>
+
+    <constructionCategories>
+        <tab categoryName="landscaping" name="fieldGuideLines" title="$l10n_fgl_tab" iconFilename="store_fieldGuideLines.dds" refSize="1 1" iconUVs="0 0 1 1"/>
+    </constructionCategories>
+
+    <storeItems>
+        <storeItem xmlFilename="guideLinesTool.xml"/>
+    </storeItems>
+
+    <actions>
+        <action name="FGL_TOGGLE" axisType="HALF"/>
+        <action name="FGL_BOUNDARY" axisType="HALF"/>
+        <action name="FGL_DELETE_ALL" axisType="HALF"/>
+        <action name="FGL_PLACE" axisType="HALF"/>
+        <action name="FGL_UNDO" axisType="HALF"/>
+        <action name="FGL_FINISH" axisType="HALF"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="FGL_TOGGLE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_g"/>
+        </actionBinding>
+        <actionBinding action="FGL_BOUNDARY">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_l"/>
+        </actionBinding>
+        <actionBinding action="FGL_DELETE_ALL">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_lctrl KEY_backspace"/>
+        </actionBinding>
+        <actionBinding action="FGL_PLACE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_j"/>
+        </actionBinding>
+        <actionBinding action="FGL_UNDO">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_u"/>
+        </actionBinding>
+        <actionBinding action="FGL_FINISH">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_n"/>
+        </actionBinding>
+    </inputBinding>
+
+    <extraSourceFiles>
+        <sourceFile filename="scripts/GuideGeometry.lua"/>
+        <sourceFile filename="scripts/GuideLines.lua"/>
+        <sourceFile filename="scripts/GuideBoundary.lua"/>
+        <sourceFile filename="scripts/GuideLinesWorld.lua"/>
+        <sourceFile filename="scripts/GuideLinesSavegame.lua"/>
+    </extraSourceFiles>
+</modDesc>
