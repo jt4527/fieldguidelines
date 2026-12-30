@@ -19,6 +19,7 @@
         <text name="fgl_message_close" text="click to close"/>
         <text name="fgl_message_square" text="square with the first marker"/>
         <text name="input_FGL_BOUNDARY" text="Guide lines: paint boundary on/off"/>
+        <text name="input_FGL_LAND" text="Guide lines: show/hide owned land"/>
         <text name="input_FGL_DELETE_ALL" text="Guide lines: delete all"/>
         <text name="fgl_delete_all_question" text="Delete all guide lines? Shapes on this map: %d"/>
         <text name="input_FGL_PLACE" text="Guide lines: place marker here"/>

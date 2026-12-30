@@ -5,6 +5,7 @@ A Farming Simulator 25 mod (PC/Mac) for drawing straight guide lines on the grou
 - Click to drop markers in the construction menu, and straight lines join them up.
 - Hold Left Shift to snap to clean angles. The last corner of a rectangle locks square with the first marker.
 - The lines act as a boundary for the ground painting brush: it slides along them instead of crossing.
+- A red dashed line marks the edge of the land you own while you draw or paint.
 - Lines keep about the same thickness on screen at any zoom.
 - Layouts are stored when you save the game.
 
@@ -25,6 +26,7 @@ These are the defaults. They can be changed in the game's control settings. The 
 | Left Shift (hold) | Drawing tool | Snap to clean angles |
 | Left Ctrl + G | Everywhere | Show or hide the lines |
 | Left Ctrl + L | Construction menu | Paint boundary on or off |
+| Left Ctrl + E | Construction menu | Show or hide the edge of your land |
 | Left Ctrl + Left Shift + Backspace | Construction menu | Delete all guide lines (asks first) |
 | Left Ctrl + J | Driving or on foot | Place a marker where you are |
 | Left Ctrl + U | Driving or on foot | Undo the last marker |

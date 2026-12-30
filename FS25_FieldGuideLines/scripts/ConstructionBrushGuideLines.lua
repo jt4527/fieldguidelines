@@ -30,10 +30,12 @@ function ConstructionBrushGuideLines:activate()
     self.cursor:setShapeSize(1)
     self.cursor:setTerrainOnly(true)
     GuideLines.visible = true
+    LandBoundary.toolActive = true
     self:setInputTextDirty()
 end
 
 function ConstructionBrushGuideLines:deactivate()
+    LandBoundary.toolActive = false
     self:finishShape()
     self.dragShape, self.dragIndex = nil, nil
     GuideLines.preview = nil

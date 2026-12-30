@@ -8,6 +8,7 @@
     <Material name="orange" materialId="4" diffuseColor="1 0.25 0 1" emissiveColor="1 0.25 0 1" specularColor="0 0 0"/>
     <Material name="white" materialId="5" diffuseColor="1 1 1 1" emissiveColor="1 1 1 1" specularColor="0 0 0"/>
     <Material name="centre" materialId="6" diffuseColor="0 0 0 1" emissiveColor="0 0 0 1" specularColor="0 0 0"/>
+    <Material name="land" materialId="7" diffuseColor="1 0 0 1" emissiveColor="1 0 0 1" specularColor="0 0 0"/>
   </Materials>
   <Shapes>
     <IndexedTriangleSet name="box" shapeId="1" bvCenter="0 0.5 0" bvRadius="0.9">
@@ -64,6 +65,7 @@
       <Shape name="orange" shapeId="1" nodeId="4" materialIds="4" castsShadows="false" receiveShadows="false" clipDistance="5000"/>
       <Shape name="white" shapeId="1" nodeId="5" materialIds="5" castsShadows="false" receiveShadows="false" clipDistance="5000"/>
       <Shape name="centre" shapeId="1" nodeId="6" materialIds="6" castsShadows="false" receiveShadows="false" clipDistance="5000"/>
+      <Shape name="land" shapeId="1" nodeId="7" materialIds="7" castsShadows="false" receiveShadows="false" clipDistance="5000"/>
     </TransformGroup>
   </Scene>
 </i3D>

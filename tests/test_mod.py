@@ -16,8 +16,8 @@ g_gui={currentGuiName="ConstructionScreen",getIsGuiVisible=function(s) return s.
 function getRootNode() return 1 end
 function mk() nid=nid+1; N[nid]={s={1,1,1},d={0,0,1},p={0,0,0},vis=true,linked=false}; return nid end
 g_i3DManager={loadSharedI3DFile=function(s,f) if FAIL then return 0,5,"x" end loaded=f; return 2,5,0 end,releaseSharedI3DFile=function(s,i) assert(i==5) end}
-function getNumOfChildren(n) return n==2 and 1 or 6 end
-function getChildAt(n,i) if n==2 then return 3 end assert(i<6); return 1000+i end
+function getNumOfChildren(n) return n==2 and 1 or 7 end
+function getChildAt(n,i) if n==2 then return 3 end assert(i<7); return 1000+i end
 function clone(n) local i=mk(); N[i].col=n-1000+1; return i end
 function link(p,n) assert(p==1); N[n].linked=true end
 function delete(n) if n~=2 and n~=-7 then assert(N[n]); N[n]=nil end end
@@ -28,7 +28,7 @@ function setScale(n,x,y,z) assert(x>0 and y>0 and z>0); N[n].s={x,y,z} end
 dbg=0; function drawDebugLine(...) assert(select('#',...)==13); dbg=dbg+1 end
 function shown() local c=0 for _,n in pairs(N) do if n.vis then c=c+1 end end return c end
 function drawDebugTriangle(...) local t={...}; assert(#t==14); for i=1,13 do assert(t[i]==t[i] and type(t[i])=="number") end tris[#tris+1]=t end
-Input={KEY_lshift=1,isKeyPressed=function() return shift end}; YesNoDialog={show=function(cb,t,q) asked=q assert(t) cb(t,answer) end}; InputAction={FGL_DELETE_ALL="FGL_DELETE_ALL",FGL_TOGGLE="FGL_TOGGLE",FGL_BOUNDARY="FGL_BOUNDARY"}
+Input={KEY_lshift=1,isKeyPressed=function() return shift end}; YesNoDialog={show=function(cb,t,q) asked=q assert(t) cb(t,answer) end}; InputAction={FGL_DELETE_ALL="FGL_DELETE_ALL",FGL_TOGGLE="FGL_TOGGLE",FGL_BOUNDARY="FGL_BOUNDARY",FGL_LAND="FGL_LAND"}
 events={}
 g_inputBinding={registerActionEvent=function(s,a,t,f) events[#events+1]=f return true,"e"..#events end,removeActionEvent=function() end,setActionEventTextPriority=function() end,setActionEventText=function() end,setActionEventTextVisibility=function() end}
 g_i18n={getText=function(s,k) return assert(TEXTS[k],"missing text "..k) end}
@@ -48,6 +48,12 @@ function loadXMLFile(n,f) X={f=f,d=FILES[f]}; return -7 end
 function getXMLString(h,k) return X.d[k] end
 function hasXMLProperty(h,k) for q in pairs(X.d) do if q:sub(1,#k)==k then return true end end return false end
 veh=nil; ppos={0,0}; g_localPlayer={getCurrentVehicle=function() return veh end,getPosition=function() return ppos[1],0,ppos[2] end}
+MW=64; MH=64; plots={}; owners={}; reads=0
+FarmlandManager={NO_OWNER_FARM_ID=0}; g_currentMission.terrainSize=256; g_currentMission.getFarmId=function() return 1 end
+g_farmlandManager={numberOfBits=8,localMapWidth=MW,localMapHeight=MH,getLocalMap=function() return 88 end,
+ getOwnedFarmlandIdsByFarmId=function(s,f) local r={} for i,o in pairs(owners) do if o==f then r[#r+1]=i end end return r end}
+function getBitVectorMapPoint(m,x,y,a,b) assert(m==88 and x>=0 and y>=0 and x<g_farmlandManager.localMapWidth and y<g_farmlandManager.localMapHeight) reads=reads+1 return plots[y*1000+x] or 0 end
+function landShown() local c=0 for _,n in pairs(N) do if n.vis and n.col==7 then c=c+1 end end return c end
 function addModEventListener(l) listener=l end
 GuiTopDownCursor={SHAPES={CIRCLE=1}}
 raw={0,0}; press=false; Input.MOUSE_BUTTON_LEFT=1; Input.isMouseButtonPressed=function() return press end
@@ -66,7 +72,7 @@ def world():
     import xml.etree.ElementTree as E
     L.globals().TEXTS=L.table_from({t.get('name'):t.get('text') for t in E.parse(MOD+'translations/translation_en.xml').iter('text')})
     L.execute(STUB)
-    for f in ('GuideGeometry','GuideLines','GuideBoundary','GuideLinesWorld','GuideLinesSavegame','ConstructionBrushGuideLines'): L.execute(open(MOD+f'scripts/{f}.lua').read())
+    for f in ('GuideGeometry','GuideLines','GuideBoundary','LandOutline','LandBoundary','GuideLinesWorld','GuideLinesSavegame','ConstructionBrushGuideLines'): L.execute(open(MOD+f'scripts/{f}.lua').read())
     L.execute('listener:loadMap(); b=ConstructionBrushGuideLines.new(nil,cursor); b:activate()')
     g=L.globals()
     def move(x,z,s=False):
@@ -163,7 +169,7 @@ L,g,move,click,shapes=world()
 L.execute('answer=true GuideLines.askDeleteAll()'); assert g.asked is None
 click(0,0);click(30,0);click(30,30);click(0,0);click(90,90);click(120,90); assert len(shapes())==2
 L.execute('answer=false GuideLines.askDeleteAll()'); print(g.asked); assert len(shapes())==2
-L.execute('events={} ConstructionScreen.registerMenuActionEvents({}) assert(#events==3) answer=true events[3]()'); assert shapes()==[]
+L.execute('events={} ConstructionScreen.registerMenuActionEvents({}) assert(#events==4) answer=true events[4]()'); assert shapes()==[]
 click(200,200); click(230,200); assert len(shapes())==1 and len(shapes()[0][0])==2
 move(230,200); L.execute('b:onButtonPrimary(true,false,false) GuideLines.deleteAll() b:onButtonPrimary(false,true,false) b:onButtonPrimary(false,false,true)'); move(5,5); assert shapes()==[] and g.shown()==0
 L.execute('FSCareerMissionInfo.saveToXMLFile(g_currentMission.missionInfo) listener:deleteMap() listener:loadMap()'); assert shapes()==[]
@@ -202,6 +208,60 @@ for k in range(300):
         side=inside(x,z)
 print('random boundary checks failed:',bad); assert bad==0
 import time; t=time.time(); [G.slide(W,0,0,120,90,.25,False) for _ in range(200)]; print('worst-case ms per frame %.2f'%((time.time()-t)*5))
+# owned land
+def outline(w,h,cells):
+    L=LuaRuntime(); L.execute(open(MOD+'scripts/LandOutline.lua').read()); g=L.globals()
+    o=g.LandOutline.new(w,h,lambda x,y:(int(x),int(y)) in cells)
+    while not o.scan(o,100): pass
+    return [[(p[1],p[2]) for p in l.values()] for l in o.getLoops(o).values()]
+def area(l): return abs(sum(l[i-1][0]*l[i][1]-l[i][0]*l[i-1][1] for i in range(len(l))))/2
+sq={(x,y) for x in range(5,20) for y in range(3,9)}
+o=outline(30,30,sq); assert len(o)==1 and set(o[0])=={(5,3),(20,3),(20,9),(5,9)},o
+assert set(outline(4,4,{(x,y) for x in range(4) for y in range(4)})[0])=={(0,0),(4,0),(4,4),(0,4)}
+ring={(x,y) for x in range(10) for y in range(10)}-{(x,y) for x in range(3,6) for y in range(3,6)}
+assert sorted(map(area,outline(10,10,ring)))==[9,100]
+rot=lambda x,y,t: (30<(x+.5)*math.cos(t)+(y+.5)*math.sin(t)-100<110) and (-40<-(x+.5)*math.sin(t)+(y+.5)*math.cos(t)<35)
+for t in (0,.05,.2,.5,.785,1.1):
+    c={(x,y) for x in range(260) for y in range(260) if rot(x,y,t)}; l,=outline(260,260,c); err=0
+    for i in range(len(l)):
+        for k in range(21):
+            x=l[i-1][0]+(l[i][0]-l[i-1][0])*k/20;y=l[i-1][1]+(l[i][1]-l[i-1][1])*k/20; u=x*math.cos(t)+y*math.sin(t)-100;v=-x*math.sin(t)+y*math.cos(t)
+            err=max(err,min(abs(u-30),abs(u-110),abs(v+40),abs(v-35)) if t or True else 0)
+    clipped=any(x in(0,260) or y in (0,260) for x,y in l)
+    print('  turned plot %.2f: %d corners, off by at most %.2f cells'%(t,len(l),err)); assert clipped or (len(l)<=14 and err<1.3)
+assert sorted(map(area,outline(10,10,{(2,2),(3,3)})))==[1,1] and sorted(map(area,outline(10,10,{(3,2),(2,3)})))==[1,1]
+assert outline(10,10,set())==[]
+dia={(x,y) for x in range(200) for y in range(200) if y<150 and x<20+y*.6}
+o=outline(200,200,dia); print('slanted plot corners:',len(o[0])); assert len(o[0])<=8 and abs(area(o[0])-len(dia))<120
+random.seed(5)
+for _ in range(60):
+    cells={(x,y) for x in range(14) for y in range(14) if random.random()<.5}; a=L=None
+    LL=LuaRuntime(); LL.execute(open(MOD+'scripts/LandOutline.lua').read()); LL.execute('LandOutline.TOLERANCE=0')
+    q=LL.globals().LandOutline.new(14,14,lambda x,y:(int(x),int(y)) in cells)
+    while not q.scan(q,30): pass
+    sg=sum(sum(p[i-1][0]*p[i][1]-p[i][0]*p[i-1][1] for i in range(len(p)))/2 for p in [[(z[1],z[2]) for z in l.values()] for l in q.getLoops(q).values()])
+    assert abs(abs(sg)-len(cells))<1e-9
+L,g,move,click,shapes=world()
+L.execute("""for y=10,29 do for x=10,29 do plots[y*1000+x]=x<20 and 3 or 4 end end for y=40,49 do for x=5,9 do plots[y*1000+x]=5 end end owners={[3]=1,[4]=1,[5]=2}
+function step(n) for i=1,n do g_time=g_time+50 listener:update(50) end end LandBoundary.CELLS_PER_FRAME=640 step(20)""")
+n=g.landShown(); print('dashes round two joined plots:',n); assert n==40
+xs=[v.p[1] for v in g.N.values() if v.vis and v.col==7]; approx(min(xs),-88);approx(max(xs),-8)
+L.execute('owners[5]=1 step(60)'); assert g.landShown()>n
+L.execute('owners={} step(60)'); assert g.landShown()==0
+L.execute('owners={[3]=1} step(60)'); assert g.landShown()==30
+L.execute('LandBoundary.toggle() step(1)'); assert g.landShown()==0
+L.execute('LandBoundary.toggle() step(3) b:deactivate() step(1)'); assert g.landShown()==0
+L.execute('ConstructionBrushPaint.activate({}) step(3)'); assert g.landShown()==30
+L.execute('g_gui.currentGuiName="" step(1)'); assert g.landShown()==0
+L.execute('LandBoundary.toggle() FSCareerMissionInfo.saveToXMLFile(g_currentMission.missionInfo) listener:deleteMap() local c=0 for _ in pairs(N) do c=c+1 end assert(c==0) listener:loadMap() assert(LandBoundary.enabled==false)')
+L,g,move,click,shapes=world()
+L.execute('for y=0,2047 do for x=0,2047 do end end g_farmlandManager.localMapWidth=2048 g_farmlandManager.localMapHeight=2048 getBitVectorMapPoint=function(m,x,y) return (x>300 and x<1700 and y>200+x*0.3 and y<1500) and 3 or 0 end owners={[3]=1} g_currentMission.terrainSize=4096')
+worst=0; t0=time.time()
+for i in range(300):
+    t=time.time(); L.execute('g_time=g_time+16 listener:update(16)'); worst=max(worst,time.time()-t)
+    if g.landShown(): break
+print('large map: %d frames, slowest frame %.1f ms, %d dashes'%(i+1,worst*1000,g.landShown())); assert 0<g.landShown()<=1300
+print('land ok')
 # render
 W,H=960,540
 out=[]

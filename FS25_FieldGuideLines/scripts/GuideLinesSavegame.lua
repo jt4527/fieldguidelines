@@ -15,6 +15,7 @@ function GuideLinesSavegame.save(missionInfo)
     end
     setXMLString(xmlFile, "fieldGuideLines#color", tostring(GuideLines.colorIndex))
     setXMLString(xmlFile, "fieldGuideLines#boundary", GuideBoundary.enabled and "true" or "false")
+    setXMLString(xmlFile, "fieldGuideLines#land", LandBoundary.enabled and "true" or "false")
     local count = 0
     for _, shape in ipairs(GuideLines.shapes) do
         -- a single marker is a line that was only just started
@@ -55,6 +56,7 @@ function GuideLinesSavegame.load()
         GuideLines.colorIndex = math.floor(color)
     end
     GuideBoundary.enabled = getXMLString(xmlFile, "fieldGuideLines#boundary") ~= "false"
+    LandBoundary.enabled = getXMLString(xmlFile, "fieldGuideLines#land") ~= "false"
     local shapeIndex = 0
     while hasXMLProperty(xmlFile, string.format("fieldGuideLines.shape(%d)", shapeIndex)) do
         local shapeKey = string.format("fieldGuideLines.shape(%d)", shapeIndex)

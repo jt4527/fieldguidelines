@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <modDesc descVersion="110">
     <author>jt4527</author>
-    <version>0.4.0.1</version>
+    <version>0.5.0.0</version>
     <title>
         <en>Field Guide Lines</en>
     </title>
@@ -10,10 +10,13 @@
 
 Construction menu, Landscaping, Field Guide Lines: click to drop markers, and straight lines join them. Click the first marker again to close the shape. Hold Left Shift for clean angles.
 
+A red dashed line marks the edge of the land you own while you draw or paint.
+
 The lines also show in vehicles and on foot, where a key places a marker at your position. They are saved with your savegame.
 
 Left Ctrl + G: show or hide the lines
 Left Ctrl + L: switch the boundary on or off (construction menu)
+Left Ctrl + E: show or hide the edge of your land (construction menu)
 Left Ctrl + Left Shift + Backspace: delete all guide lines (construction menu)
 Left Ctrl + J: place a marker where you are
 Left Ctrl + U: undo the last marker
@@ -38,6 +41,7 @@ The lines themselves never change the ground.]]></en>
     <actions>
         <action name="FGL_TOGGLE" axisType="HALF"/>
         <action name="FGL_BOUNDARY" axisType="HALF"/>
+        <action name="FGL_LAND" axisType="HALF"/>
         <action name="FGL_DELETE_ALL" axisType="HALF"/>
         <action name="FGL_PLACE" axisType="HALF"/>
         <action name="FGL_UNDO" axisType="HALF"/>
@@ -49,6 +53,9 @@ The lines themselves never change the ground.]]></en>
         </actionBinding>
         <actionBinding action="FGL_BOUNDARY">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_l"/>
+        </actionBinding>
+        <actionBinding action="FGL_LAND">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_e"/>
         </actionBinding>
         <actionBinding action="FGL_DELETE_ALL">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_lctrl KEY_backspace"/>
@@ -68,6 +75,8 @@ The lines themselves never change the ground.]]></en>
         <sourceFile filename="scripts/GuideGeometry.lua"/>
         <sourceFile filename="scripts/GuideLines.lua"/>
         <sourceFile filename="scripts/GuideBoundary.lua"/>
+        <sourceFile filename="scripts/LandOutline.lua"/>
+        <sourceFile filename="scripts/LandBoundary.lua"/>
         <sourceFile filename="scripts/GuideLinesWorld.lua"/>
         <sourceFile filename="scripts/GuideLinesSavegame.lua"/>
     </extraSourceFiles>

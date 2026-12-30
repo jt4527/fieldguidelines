@@ -15,9 +15,10 @@ GuideLines.WORLD_UPDATE_MS = 100       -- outside the menu the line widths don't
 GuideLines.WORLD_VIEW_DISTANCE = 800   -- metres
 GuideLines.REFRESH_MS = 1000           -- how often the ground heights are read again (the terrain can be sculpted)
 
--- children of guideLine.i3d: one box per line colour, then the dark centre stripe
+-- children of guideLine.i3d: one box per line colour, then the dark centre stripe and the land boundary
 GuideLines.NUM_COLORS = 5
 GuideLines.CENTRE_INDEX = 6
+GuideLines.LAND_INDEX = 7
 GuideLines.COLOR_VALUES = {{1, 0.05, 0.6}, {0, 0.85, 1}, {1, 0.8, 0}, {1, 0.25, 0}, {1, 1, 1}}    -- fallback lines only
 GuideLines.MOD_DIRECTORY = g_currentModDirectory
 
@@ -217,10 +218,10 @@ function GuideLines.loadModel()
     if getNumOfChildren(group) == 1 then
         group = getChildAt(group, 0)
     end
-    if getNumOfChildren(group) < GuideLines.CENTRE_INDEX then
+    if getNumOfChildren(group) < GuideLines.LAND_INDEX then
         GuideLines.modelFailed = true
         delete(node)
-        print("Warning: [FieldGuideLines] the line model has " .. tostring(getNumOfChildren(group)) .. " parts, expected 6")
+        print("Warning: [FieldGuideLines] the line model has " .. tostring(getNumOfChildren(group)) .. " parts, expected 7")
         return false
     end
     GuideLines.modelRoot = node
@@ -428,12 +429,14 @@ function GuideLines:loadMap()
 end
 
 function GuideLines:deleteMap()
+    LandBoundary.deleteNodes()
     GuideLines.deleteNodes()
     GuideLines.reset()
 end
 
 function GuideLines:update(dt)
     GuideLines.updateDisplay()
+    LandBoundary.update()
 end
 
 function GuideLines.reset()
@@ -444,6 +447,7 @@ function GuideLines.reset()
     GuideLines.wasConstructionOpen = false
     GuideLinesWorld.reset()
     GuideBoundary.reset()
+    LandBoundary.reset()
     GuideLines.visible = true
     GuideLines.markDirty()
 end
@@ -456,6 +460,7 @@ end
 local MENU_ACTIONS = {
     {name = "FGL_TOGGLE", callback = GuideLines.toggleVisible},
     {name = "FGL_BOUNDARY", callback = function() GuideBoundary.toggle() end},
+    {name = "FGL_LAND", callback = function() LandBoundary.toggle() end},
     {name = "FGL_DELETE_ALL", callback = GuideLines.askDeleteAll}
 }
 
